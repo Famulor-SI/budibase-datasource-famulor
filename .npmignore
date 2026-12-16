@@ -1,0 +1,5 @@
+node_modules
+.github
+rollup.config.mjs
+test
+scripts

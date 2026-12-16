@@ -1,0 +1,107 @@
+{
+  "type": "datasource",
+  "metadata": {},
+  "schema": {
+    "docs": "https://docs.famulor.io/api-reference/introduction",
+    "friendlyName": "Famulor",
+    "type": "API",
+    "description": "Read Famulor AI voice agent assistants, calls and campaigns, and start outbound calls",
+    "features": {
+      "connection": true
+    },
+    "datasource": {
+      "apiKey": {
+        "type": "password",
+        "display": "Workspace API key (fam_...)",
+        "required": true
+      }
+    },
+    "query": {
+      "listAssistants": {
+        "displayName": "List assistants",
+        "readable": true,
+        "type": "fields",
+        "fields": {
+          "limit": { "type": "number", "display": "Limit (1-200)", "required": false, "default": 50 },
+          "offset": { "type": "number", "display": "Offset", "required": false, "default": 0 }
+        }
+      },
+      "listCalls": {
+        "displayName": "List calls",
+        "readable": true,
+        "type": "fields",
+        "fields": {
+          "assistantId": { "type": "string", "display": "Assistant ID", "required": false },
+          "campaignId": { "type": "string", "display": "Campaign ID", "required": false },
+          "status": { "type": "string", "display": "Status (queued, ringing, in_progress, completed, failed, no_answer, busy)", "required": false },
+          "direction": { "type": "string", "display": "Direction (inbound, outbound, web)", "required": false },
+          "from": { "type": "string", "display": "Created from (ISO 8601)", "required": false },
+          "to": { "type": "string", "display": "Created to (ISO 8601)", "required": false },
+          "search": { "type": "string", "display": "Search transcript and summary", "required": false },
+          "limit": { "type": "number", "display": "Limit (1-200)", "required": false, "default": 50 },
+          "offset": { "type": "number", "display": "Offset", "required": false, "default": 0 }
+        }
+      },
+      "getCall": {
+        "displayName": "Get call with transcript",
+        "readable": true,
+        "type": "fields",
+        "fields": {
+          "callId": { "type": "string", "display": "Call ID", "required": true }
+        }
+      },
+      "listCampaigns": {
+        "displayName": "List campaigns",
+        "readable": true,
+        "type": "fields",
+        "fields": {
+          "status": { "type": "string", "display": "Status (draft, running, paused, completed, archived)", "required": false },
+          "limit": { "type": "number", "display": "Limit (1-200)", "required": false, "default": 50 },
+          "offset": { "type": "number", "display": "Offset", "required": false, "default": 0 }
+        }
+      },
+      "getCampaignStats": {
+        "displayName": "Get campaign stats",
+        "readable": true,
+        "type": "fields",
+        "fields": {
+          "campaignId": { "type": "string", "display": "Campaign ID", "required": true }
+        }
+      },
+      "listPhoneNumbers": {
+        "displayName": "List phone numbers",
+        "readable": true,
+        "type": "fields",
+        "fields": {
+          "assistantId": { "type": "string", "display": "Assistant ID", "required": false },
+          "limit": { "type": "number", "display": "Limit (1-200)", "required": false, "default": 50 },
+          "offset": { "type": "number", "display": "Offset", "required": false, "default": 0 }
+        }
+      },
+      "addCampaignLead": {
+        "displayName": "Add lead to campaign",
+        "readable": false,
+        "type": "fields",
+        "fields": {
+          "campaignId": { "type": "string", "display": "Campaign ID", "required": true },
+          "phone": { "type": "string", "display": "Phone (E.164, e.g. +4915123456789)", "required": true },
+          "name": { "type": "string", "display": "Name", "required": false },
+          "email": { "type": "string", "display": "Email", "required": false },
+          "customFields": { "type": "json", "display": "Custom fields (JSON object)", "required": false }
+        }
+      },
+      "makeCall": {
+        "displayName": "Start outbound call (dials a real number)",
+        "readable": false,
+        "type": "fields",
+        "fields": {
+          "assistantId": { "type": "string", "display": "Assistant ID", "required": true },
+          "toNumber": { "type": "string", "display": "Number to call (E.164, e.g. +4930123456)", "required": true },
+          "phoneNumberId": { "type": "string", "display": "Caller phone number ID (optional)", "required": false },
+          "variables": { "type": "json", "display": "Variables (flat JSON object)", "required": false },
+          "waitForCapacity": { "type": "boolean", "display": "Wait up to 15 min for a free line", "required": false, "default": false }
+        }
+      }
+    }
+  }
+}
