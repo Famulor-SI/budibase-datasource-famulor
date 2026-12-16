@@ -25,7 +25,7 @@ All list queries take `limit` (1-200, default 50) and `offset`. IDs, phone numbe
 
 1. Download `budibase-datasource-famulor-<version>.tar.gz` from the releases (or build it, see below).
 2. In Budibase go to **Settings → Plugins → Add plugin → Upload** and pick the file. Self-hosted Budibase can also import from the GitHub URL.
-3. Add a data source, choose **Famulor** and paste a workspace API key. Create one in Famulor under **Settings → API & MCP**; your plan needs API access. Restrict the key's scopes to what the app needs (for read-only apps: `assistants:read`, `calls:read`, `campaigns:read`, `phone-numbers:read`).
+3. Add a data source, choose **Famulor** and paste a workspace API key. Create one in Famulor under **Settings → API & MCP**; your plan needs API access. Restrict the key's scopes to what the app needs (read queries: `assistants:read`, `calls:read`, `campaigns:read`, `phone_numbers:read`; Add lead: `leads:write`; Start call: `calls:write`).
 4. Click **Test connection**, then add queries.
 
 ## Develop
